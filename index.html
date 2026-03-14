@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowTeam: Random Team Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="void-background">
+        <div class="nebula-glow item-1"></div>
+        <div class="nebula-glow item-2"></div>
+        <div class="nebula-glow item-3"></div>
+    </div>
+
+    <main class="container">
+        
+        <header class="app-header">
+            <h1 class="glitch-title" data-text="SHADOWTEAM">SHADOWTEAM</h1>
+            <p class="subtitle">Organizing the chaos of the void.</p>
+            <div class="status-bar">
+                <span class="status-indicator"></span>
+                <span class="status-text">STATUS: DARK MODE ENABLED | v1.0.0</span>
+            </div>
+        </header>
+
+        <section class="configuration-panel glass-panel">
+            <h2>Configuration Parameters</h2>
+            
+            <form id="team-form">
+                <div class="input-group">
+                    <label for="member-pool">Member Pool <span>(Comma-separated)</span></label>
+                    <textarea id="member-pool" placeholder="User_A, User_B, User_C..." required></textarea>
+                </div>
+
+                <div class="row-group">
+                    <div class="input-group">
+                        <label for="team-count">Team Count</label>
+                        <input type="number" id="team-count" min="2" value="2" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="exclusion-logic">Conflict Matrix <span>(e.g., User_A != User_B)</span></label>
+                    <textarea id="exclusion-logic" placeholder="User_A != User_B&#10;User_C != User_D"></textarea>
+                    <small class="help-text">Define pairs who cannot be on the same team, one rule per line.</small>
+                </div>
+
+                <button type="submit" class="deploy-btn">
+                    <span class="btn-text">INITIALIZE DEPLOYMENT</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </form>
+        </section>
+
+        <section id="output-section" class="output-panel glass-panel hidden">
+            
+            <div id="loading-spinner" class="terminal-loader hidden">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="terminal-body" id="spinner-text">
+                    [ \ ] Shuffling Void...
+                </div>
+            </div>
+
+            <div id="results-container" class="hidden">
+                <h2 class="section-title">ANTIGRAVITY DEPLOYMENT STATUS</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                    <span class="progress-text">[▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100% - STABLE</span>
+                </div>
+
+                <div class="results-grid">
+                    <div class="hierarchy-view">
+                        <h3>TEAM HIERARCHY</h3>
+                        <div id="team-tree" class="tree-container">
+                            <!-- Teams injected here -->
+                        </div>
+                    </div>
+
+                    <div class="verification-log">
+                        <h3>COLLISION AVOIDANCE</h3>
+                        <div id="log-container" class="terminal-output">
+                            <!-- Logs injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
